@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planificador de Hábitos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light">
+
+  <header class="bg-primary text-white p-3 d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+      <h1 class="h3 mb-0">Planificador de Hábitos</h1>
+      <p class="mb-0 small">Define hábitos, márcalos cada día y sigue tu progreso.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <button id="botonExportar" class="btn btn-outline-light btn-sm">Exportar JSON</button>
+      <button id="botonImportar" class="btn btn-outline-light btn-sm">Importar JSON</button>
+      <input id="archivoImportar" type="file" accept="application/json" class="d-none">
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <div class="row g-4">
+      
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Crear nuevo hábito</h5>
+            <form id="formularioHabito" class="mb-3">
+              <div class="mb-3">
+                <label for="nombreHabito" class="form-label">Nombre</label>
+                <input id="nombreHabito" type="text" class="form-control" placeholder="Ej. Beber agua" required>
+              </div>
+              <div class="mb-3">
+                <label for="frecuenciaHabito" class="form-label">Frecuencia</label>
+                <select id="frecuenciaHabito" class="form-select">
+                  <option value="diaria">Diaria</option>
+                  <option value="semanal">Semanal (1 vez)</option>
+                </select>
+              </div>
+              <div class="mb-3 d-flex align-items-center gap-2">
+                <div>
+                  <label for="colorHabito" class="form-label">Color</label>
+                  <input id="colorHabito" type="color" class="form-control form-control-color" value="#34d399">
+                </div>
+                <div>
+                  <label for="iconoHabito" class="form-label">Ícono (emoji)</label>
+                  <input id="iconoHabito" type="text" class="form-control" placeholder="💧" style="width:64px">
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Agregar</button>
+                <button type="button" id="botonLimpiar" class="btn btn-secondary">Limpiar todo</button>
+              </div>
+            </form>
+            <div id="listaHabitos" class="d-flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-8">
+        <div class="card shadow-sm mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h6 id="tituloHabitoActual" class="mb-0">Selecciona un hábito</h6>
+                <small class="text-muted" id="informacionHabito">--</small>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div id="circuloProgreso" class="border border-2 border-secondary rounded-circle d-flex align-items-center justify-content-center" style="width:60px;height:60px;">
+                  --
+                </div>
+                <div>
+                  <div class="progress" style="width:220px;">
+                    <div id="barraProgreso" class="progress-bar bg-success" style="width:0%"></div>
+                  </div>
+                  <small class="text-muted" id="textoProgreso">0% cumplido</small>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-muted mb-1">Calendario: <span id="tituloCalendario"></span></p>
+            <div id="calendario" class="d-grid" style="grid-template-columns: repeat(7, 1fr); gap:0.25rem;" role="grid"></div>
+
+            <div class="mt-3 d-flex flex-wrap gap-2">
+              <button id="mesAnterior" class="btn btn-outline-secondary btn-sm">‹ Mes anterior</button>
+              <button id="mesSiguiente" class="btn btn-outline-secondary btn-sm">Mes siguiente ›</button>
+              <button id="hoyBoton" class="btn btn-primary btn-sm">Ir a hoy</button>
+              <button id="botonNotificar" class="btn btn-warning btn-sm">Activar recordatorio</button>
+            </div>
+
+            <div class="mt-3" id="zonaMensajes"></div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <strong>Ayuda rápida</strong>
+            <p class="text-muted mb-0">
+              Crea un hábito, selecciónalo en la lista y marca los días del calendario para registrar que lo completaste.
+              El % se calcula según la frecuencia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-light text-center py-3 border-top">
+    <div>Guardado automáticamente en <strong>almacenamiento local</strong>.</div>
+    <div class="text-muted small">Desarrollado — César Castro Exebio</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
